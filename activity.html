@@ -1,0 +1,60 @@
+
+<html>
+<head>
+    <title>MY WEBSITE</title>
+</head>
+
+<body>
+
+    <h3>ADD YOUR TO DO LIST HERE</h3>
+
+    <form id="myForm">
+        <input id="myInput" type="text">
+        <button>ADD</button>
+    </form>
+
+    <h3>TO DO LIST</h3>
+
+    <ul id="myItem"></ul>
+
+    <script>
+
+        var myForm = document.getElementById("myForm");
+        var myInput = document.getElementById("myInput");
+        var myItem = document.getElementById("myItem");
+
+        myForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            createItem(myInput.value);
+        });
+
+        function createItem(inputItems) {
+
+            if (inputItems.trim() == "") {
+                return;
+            }
+
+            var items = `
+                <li>
+                    ${inputItems}
+                    <button onclick="deleteElement(this)">
+                        Delete
+                    </button>
+                </li>
+            `;
+
+            myItem.insertAdjacentHTML("beforeend", items);
+
+            myInput.value = "";
+            myInput.focus();
+        }
+
+        function deleteElement(ED) {
+            ED.parentElement.remove();
+        }
+
+    </script>
+
+</body>
+</html>
+
